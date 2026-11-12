@@ -1,10 +1,12 @@
 {
- "title": "Charge Relocation Amplifies Interfacial Reorganization Asymmetry - figure-level data package",
+ "title": "Charge Relocation Amplifies Interfacial Reorganization Asymmetry - data and input package",
  "created": "2026-11-12",
- "scope": "Minimum input and frozen analysis data for the 4 main-text figures, 17 SI figures and Tables S1-S13 of the ACS manuscript. Not a full archive of raw MD/DFT output.",
+ "scope": "Simulation inputs, potential checkpoints, and the frozen analysis data for the 4 main-text figures, 17 SI figures and Tables S1-S13 of the ACS manuscript. Not a full archive of raw MD/DFT output.",
  "data_file_count": 60,
+ "input_file_count": 30,
  "code_file_count": 3,
  "data_bytes": 26779833,
+ "input_bytes": 35407537,
  "code_bytes": 125623,
  "files": [
   {
@@ -236,19 +238,19 @@
    "path": "data/potential_parity/product/parity_forces_sample_train.csv",
    "category": "potential_parity",
    "kind": "data",
-   "used_for": "Fig. S1/S2, product-state potential, parity_forces_sample_train set: per-force component reference/predicted values",
+   "used_for": "Fig. S1/S2, product-state potential, parity_forces_sample_train set: a uniform 1/n per-component reference/predicted values",
    "bytes": 1497219,
    "sha256": "0c85e8bf3dfd8a376b846b74e7a046ae3336c91329cfa21d7d36d883ad6de711",
-   "source": "data/potential_parity/{fin}/eval-parity_forces_sample_train-{'ini' if 'reactant' in rel else 'fin'}.xyz"
+   "source": "derived from the frozen extxyz archives"
   },
   {
    "path": "data/potential_parity/product/parity_forces_sample_validation.csv",
    "category": "potential_parity",
    "kind": "data",
-   "used_for": "Fig. S1/S2, product-state potential, parity_forces_sample_validation set: per-force component reference/predicted values",
+   "used_for": "Fig. S1/S2, product-state potential, parity_forces_sample_validation set: a uniform 1/n per-component reference/predicted values",
    "bytes": 1475238,
    "sha256": "5312b6af67906e03cc8f9a9dd191e19df8e5ee90434656cef858c318435e5b90",
-   "source": "data/potential_parity/{fin}/eval-parity_forces_sample_validation-{'ini' if 'reactant' in rel else 'fin'}.xyz"
+   "source": "derived from the frozen extxyz archives"
   },
   {
    "path": "data/potential_parity/product/parity_frames_train.csv",
@@ -257,7 +259,7 @@
    "used_for": "Fig. S1/S2, product-state potential, parity_frames_train set: per-frame reference/predicted values",
    "bytes": 1464100,
    "sha256": "c4990b9c0bb0b573222cd143cc75a7fbbb0b535602db329b1a82c34655b19300",
-   "source": "data/potential_parity/{fin}/eval-parity_frames_train-{'ini' if 'reactant' in rel else 'fin'}.xyz"
+   "source": "derived from the frozen extxyz archives"
   },
   {
    "path": "data/potential_parity/product/parity_frames_validation.csv",
@@ -266,25 +268,25 @@
    "used_for": "Fig. S1/S2, product-state potential, parity_frames_validation set: per-frame reference/predicted values",
    "bytes": 22638,
    "sha256": "6217d11785e61c1d18dcef9851abeb7480eeb381396d8f758cda9cccb2e36c97",
-   "source": "data/potential_parity/{fin}/eval-parity_frames_validation-{'ini' if 'reactant' in rel else 'fin'}.xyz"
+   "source": "derived from the frozen extxyz archives"
   },
   {
    "path": "data/potential_parity/reactant/parity_forces_sample_train.csv",
    "category": "potential_parity",
    "kind": "data",
-   "used_for": "Fig. S1/S2, reactant-state potential, parity_forces_sample_train set: per-force component reference/predicted values",
+   "used_for": "Fig. S1/S2, reactant-state potential, parity_forces_sample_train set: a uniform 1/n per-component reference/predicted values",
    "bytes": 1480593,
    "sha256": "72cdfc60678d82fb81fd2f9f6100fd719618b1bf93a7156106c409c0b17c662e",
-   "source": "data/potential_parity/{ini}/eval-parity_forces_sample_train-{'ini' if 'reactant' in rel else 'fin'}.xyz"
+   "source": "derived from the frozen extxyz archives"
   },
   {
    "path": "data/potential_parity/reactant/parity_forces_sample_validation.csv",
    "category": "potential_parity",
    "kind": "data",
-   "used_for": "Fig. S1/S2, reactant-state potential, parity_forces_sample_validation set: per-force component reference/predicted values",
+   "used_for": "Fig. S1/S2, reactant-state potential, parity_forces_sample_validation set: a uniform 1/n per-component reference/predicted values",
    "bytes": 1485672,
    "sha256": "33dfe70f657508d0445ecc797a7295274abee1d1ebf6d485859da5b9d0d1f54b",
-   "source": "data/potential_parity/{ini}/eval-parity_forces_sample_validation-{'ini' if 'reactant' in rel else 'fin'}.xyz"
+   "source": "derived from the frozen extxyz archives"
   },
   {
    "path": "data/potential_parity/reactant/parity_frames_train.csv",
@@ -293,7 +295,7 @@
    "used_for": "Fig. S1/S2, reactant-state potential, parity_frames_train set: per-frame reference/predicted values",
    "bytes": 342778,
    "sha256": "d7180d09c6d3c48e9a6c757ac8b8deac4f4814bc67e81243c5dcd17b26223de2",
-   "source": "data/potential_parity/{ini}/eval-parity_frames_train-{'ini' if 'reactant' in rel else 'fin'}.xyz"
+   "source": "derived from the frozen extxyz archives"
   },
   {
    "path": "data/potential_parity/reactant/parity_frames_validation.csv",
@@ -302,7 +304,7 @@
    "used_for": "Fig. S1/S2, reactant-state potential, parity_frames_validation set: per-frame reference/predicted values",
    "bytes": 22440,
    "sha256": "ceb7ce8d655489f08bfcf237c361b545dfadd2c4ba59c7d0ed7272b23674f446",
-   "source": "data/potential_parity/{ini}/eval-parity_frames_validation-{'ini' if 'reactant' in rel else 'fin'}.xyz"
+   "source": "derived from the frozen extxyz archives"
   },
   {
    "path": "data/sumrule/boot_B.csv",
@@ -573,6 +575,276 @@
    "bytes": 4021,
    "sha256": "23030f8d64dd7a4dd8adb765f65e54af19f58a70db1f85d4b29acd1e2900f028",
    "source": "/public/home/yyang/workspace/hydrated-electron/04.mlmd/03.finite-reorganization/04_models/transfer_validation/runs/20261025_hrex_mbar_v1/outputs/stationarity_by_run.csv"
+  },
+  {
+   "path": "inputs/fixed-alpha/init.xyz",
+   "category": "fixed-alpha",
+   "kind": "input",
+   "used_for": "Starting configuration of the fixed-alpha example",
+   "bytes": 40441,
+   "sha256": "8d2582d10face6da323b0f06d3c4e8bae8afbf21dc8e30a0924a51e9604c062c",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/fixed-alpha/input.xml",
+   "category": "fixed-alpha",
+   "kind": "input",
+   "used_for": "i-PI input for a fixed-alpha endpoint run (alpha = 0), 230000 steps",
+   "bytes": 2224,
+   "sha256": "323d3226037134a70e98e7683552f4c383c0b328fcb6b99afef5177d170e6fcc",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/fixed-alpha/plumed/plumed.dat",
+   "category": "fixed-alpha",
+   "kind": "input",
+   "used_for": "PLUMED depth restraint for the fixed-alpha run",
+   "bytes": 57850,
+   "sha256": "e19d2d83344f408af730567990980ee934bf38e24989021ef1b903bb9bdedd98",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/fixed-alpha/workers.conf",
+   "category": "fixed-alpha",
+   "kind": "input",
+   "used_for": "Model-to-socket mapping of the two MACE workers",
+   "bytes": 266,
+   "sha256": "af3229da22e7341587ce0becfd4417c8cc9e306393d58a5bfd665b0399e5b7f6",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/hrex/init_r00.xyz",
+   "category": "hrex",
+   "kind": "input",
+   "used_for": "i-PI starting structure, replica init_r00.xyz",
+   "bytes": 47139,
+   "sha256": "6a846d8219df2541065bc3ab9a1325ed4142797fb2b4e974ed6ac8fb7f31d000",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/hrex/init_r01.xyz",
+   "category": "hrex",
+   "kind": "input",
+   "used_for": "i-PI starting structure, replica init_r01.xyz",
+   "bytes": 47141,
+   "sha256": "1a6e86fe409df3c1a36a6dafcddbceea9f8663b94c8b4ee71012d3eaf5c66916",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/hrex/init_r02.xyz",
+   "category": "hrex",
+   "kind": "input",
+   "used_for": "i-PI starting structure, replica init_r02.xyz",
+   "bytes": 47143,
+   "sha256": "18e43992a46d82239b37bc1e433db9ff7f057b1b2c17c3d8a8adc56987b61be3",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/hrex/init_r03.xyz",
+   "category": "hrex",
+   "kind": "input",
+   "used_for": "i-PI starting structure, replica init_r03.xyz",
+   "bytes": 47143,
+   "sha256": "f9604a9ada3725ae19b0728a41d2f72fa5e2722cbf649ef09bd9c47eebdf2ddf",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/hrex/init_r04.xyz",
+   "category": "hrex",
+   "kind": "input",
+   "used_for": "i-PI starting structure, replica init_r04.xyz",
+   "bytes": 47136,
+   "sha256": "44f34cb05ab5e25474a41037bbe44000462135f4356f5cbc0333ec45d35a0b2e",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/hrex/init_r05.xyz",
+   "category": "hrex",
+   "kind": "input",
+   "used_for": "i-PI starting structure, replica init_r05.xyz",
+   "bytes": 47148,
+   "sha256": "9206e0c8b9cde33b3d0789722cea0ba0ce416edd74fcfd8684c66f8dd05a0406",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/hrex/init_r06.xyz",
+   "category": "hrex",
+   "kind": "input",
+   "used_for": "i-PI starting structure, replica init_r06.xyz",
+   "bytes": 47140,
+   "sha256": "1bf6730810e3913df63eaa7b60210a7220157a7158aebb956a0728ccaf4b5e9a",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/hrex/input.xml",
+   "category": "hrex",
+   "kind": "input",
+   "used_for": "i-PI Hamiltonian-remd group, seven replicas at alpha 0.75-1.0, 330 K, 0.5 fs",
+   "bytes": 12617,
+   "sha256": "88667fd5ebc32ad70df3352a66653e9bdfe0b454c4f6b7499d89c4f0e09ff78e",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/hrex/plumed/r00.dat",
+   "category": "hrex",
+   "kind": "input",
+   "used_for": "PLUMED restraint input, replica r00.dat",
+   "bytes": 57854,
+   "sha256": "579b432d79a68e9c973eedc9f9dc5e03131cc97b08004e70e6ccb369cc7bcd2a",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/hrex/plumed/r01.dat",
+   "category": "hrex",
+   "kind": "input",
+   "used_for": "PLUMED restraint input, replica r01.dat",
+   "bytes": 57854,
+   "sha256": "542002a51e053fdc3606e32c74736c0af5e5913a8774f3136c4ffbc1381642ef",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/hrex/plumed/r02.dat",
+   "category": "hrex",
+   "kind": "input",
+   "used_for": "PLUMED restraint input, replica r02.dat",
+   "bytes": 57854,
+   "sha256": "3ab827f8a6a1c781f0e41c5000fdc7f01495b5d7ff5dfb31b8f4bdc84c9a0ba5",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/hrex/plumed/r03.dat",
+   "category": "hrex",
+   "kind": "input",
+   "used_for": "PLUMED restraint input, replica r03.dat",
+   "bytes": 57854,
+   "sha256": "c1b5a88912bbce635018441357268de8845dcc0830e9b8d53f9f145682ced129",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/hrex/plumed/r04.dat",
+   "category": "hrex",
+   "kind": "input",
+   "used_for": "PLUMED restraint input, replica r04.dat",
+   "bytes": 57854,
+   "sha256": "cd437e607db9197ab4488c9f275a302b89dbbf173a24aaf3b237cd3cb8ef5604",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/hrex/plumed/r05.dat",
+   "category": "hrex",
+   "kind": "input",
+   "used_for": "PLUMED restraint input, replica r05.dat",
+   "bytes": 57854,
+   "sha256": "5b9011d996411cebbf0e8b10da0d0574a7073e668cf89051d1d4c412ab90c183",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/hrex/plumed/r06.dat",
+   "category": "hrex",
+   "kind": "input",
+   "used_for": "PLUMED restraint input, replica r06.dat",
+   "bytes": 57854,
+   "sha256": "c50bda4708431667be4061ffb4a524a502de31af157a58d8dd4af972b3042052",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/potentials/MACE-fin-v4-hrex.model",
+   "category": "potentials",
+   "kind": "input",
+   "used_for": "Product-state potential used to generate the HREX trajectories behind every trajectory-based result in the paper",
+   "bytes": 11450895,
+   "sha256": "75c5f369051e0dcae0a4f99e481ccebcf4ef180b90f9435baf075f23c6f511ee",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/potentials/MACE-fin-v5.model",
+   "category": "potentials",
+   "kind": "input",
+   "used_for": "Product-state potential retrained with additional data; evaluated in Fig. S1/S2 panels (b),(d) and the SI parity table",
+   "bytes": 11451471,
+   "sha256": "d087a79114081076d8f3ea023bc1eb653d8bffe8c1e54877e8120029079dadf9",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/potentials/MACE-ini.model",
+   "category": "potentials",
+   "kind": "input",
+   "used_for": "Reactant-state potential (charge -1, spin 0); all production sampling and Fig. S1/S2 panels (a),(c)",
+   "bytes": 11450895,
+   "sha256": "e939ed6e646bc190a869660d8d6f3f90666a18b877820403235077b934156e33",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/potentials/config-fin.yaml",
+   "category": "potentials",
+   "kind": "input",
+   "used_for": "MACE training configuration, product-state potential",
+   "bytes": 2336,
+   "sha256": "bb89eaf0164dc5f1e018dc666b7b4fd437e62735265cf13c5ae817d41219bb37",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/potentials/config-ini.yaml",
+   "category": "potentials",
+   "kind": "input",
+   "used_for": "MACE training configuration, reactant-state potential",
+   "bytes": 1630,
+   "sha256": "07b14c20f92f693104b1274da2a64f4ca8aa898f55d90033a9ca713143f77bcc",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/structures/ancestor-000_B.xyz",
+   "category": "structures",
+   "kind": "input",
+   "used_for": "Equilibrated starting configuration, ancestor-000, bulk-like interior",
+   "bytes": 47139,
+   "sha256": "5e75582b1c8630f3ebba84e27913347b5a61403015ea5bdb7d221640295c010e",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/structures/ancestor-000_I.xyz",
+   "category": "structures",
+   "kind": "input",
+   "used_for": "Equilibrated starting configuration, ancestor-000, water-vapour interface",
+   "bytes": 20803,
+   "sha256": "aa754785b01e321e410960b669f64c8bba441ba7c3f66bf16a08e42c35282be4",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/structures/ancestor-001_B.xyz",
+   "category": "structures",
+   "kind": "input",
+   "used_for": "Equilibrated starting configuration, ancestor-001, bulk-like interior",
+   "bytes": 33029,
+   "sha256": "34fb986e895e62850942195f7135f6c8e039a9bbbc26272f5b350a1c50cf999f",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/structures/ancestor-001_I.xyz",
+   "category": "structures",
+   "kind": "input",
+   "used_for": "Equilibrated starting configuration, ancestor-001, water-vapour interface",
+   "bytes": 20803,
+   "sha256": "b4224efca24fe3dace0858b77489133d29e92921bb0b9800f2356a90f3a0ab90",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/structures/ancestor-002_B.xyz",
+   "category": "structures",
+   "kind": "input",
+   "used_for": "Equilibrated starting configuration, ancestor-002, bulk-like interior",
+   "bytes": 59367,
+   "sha256": "fecdf2fc571835ae2da5b0a2d0733330b865d2530deb0054763598483dad7e06",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
+  },
+  {
+   "path": "inputs/structures/ancestor-002_I.xyz",
+   "category": "structures",
+   "kind": "input",
+   "used_for": "Equilibrated starting configuration, ancestor-002, water-vapour interface",
+   "bytes": 20803,
+   "sha256": "31879e1897fcad2cfd93b43084a66967bbf0bc8e12617de34d0c25fdfbed74b3",
+   "source": "/public/home/yyang/workspace/hydrated-electron"
   }
  ]
 }

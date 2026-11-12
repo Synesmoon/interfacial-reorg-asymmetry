@@ -1,0 +1,83 @@
+# ==================== Data Settings ====================
+name: "MACE-final-fin"
+train_file: "train.xyz"
+valid_file: "valid.xyz"
+valid_fraction: 0.05
+num_workers: 8
+config_type_weights:
+  Default: 1.0
+
+E0s:
+  1: -13.485088420206525
+  8: -430.58210949074964
+
+# ==================== Model Architecture ====================
+model: "MACELES"
+hidden_irreps: "128x0e + 128x1o"
+r_max: 5.0
+
+# ==================== Training Parameters ====================
+batch_size: 4
+valid_batch_size: 4
+max_num_epochs: 180
+
+# ==================== Loss Function Weights ====================
+loss: "weighted"
+energy_weight: 40.0
+forces_weight: 1000.0
+stress_weight: 0
+
+# ==================== Learning Rate & Scheduling ====================
+lr: 0.003
+optimizer: "adam"
+amsgrad: true
+weight_decay: 5e-7
+
+scheduler: "ReduceLROnPlateau"
+scheduler_patience: 10
+lr_factor: 0.5
+
+# ==================== Optimization Strategy ====================
+ema: true
+ema_decay: 0.99
+
+stage_two: true
+start_stage_two: 130
+stage_two_energy_weight: 500.0
+stage_two_forces_weight: 500.0
+
+# ==================== Other Training Details ====================
+device: "cuda"
+default_dtype: "float64"
+seed: 20260924
+
+# ==================== Saving & Logging ====================
+log_dir: "MACE_models/logs"
+model_dir: "MACE_models/models"
+results_dir: "MACE_models/results"
+checkpoints_dir: "MACE_models/checkpoints"
+
+eval_interval: 10
+keep_checkpoints: false
+save_all_checkpoints: true
+save_cpu: true
+restart_latest: true
+
+# ==================== Acceleration ====================
+# cuequivariance tensor products (templates/mace_cueq_kwargs.json). MACE 0.3.16
+# converts MACELES to cueq for training and back to e3nn before saving, so the
+# saved .model stays a plain e3nn checkpoint. Requires the cueq-enabled
+# interpreter; if the ops are unavailable the flag is silently ignored.
+enable_cueq: true
+
+# ==================== Early Stopping ====================
+patience: 20
+
+# ==================== Plotting ====================
+plot: true
+# 30, not July's 10. train.py:288 gates only plotter.plot, nested inside the
+# eval_interval branch at train.py:251; valid_loss comes from evaluate() at
+# train.py:263, so the LR schedule, patience and the E2 valid-loss curve are
+# untouched. Saves 12 of 18 full-training-set re-inferences, about 6.2 h.
+plot_frequency: 30
+error_table: "PerAtomRMSE"

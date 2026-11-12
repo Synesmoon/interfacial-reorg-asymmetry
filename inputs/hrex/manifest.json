@@ -1,0 +1,48 @@
+{
+  "campaign": "20261020_unified_final_hrex_v1",
+  "potential": "U_alpha=(1-alpha) U_INI + alpha U_FIN + V_depth",
+  "temperature_K": 330.0,
+  "nbeads": 1,
+  "timestep_fs": 0.5,
+  "fixed_alphas": [
+    0.0,
+    0.25,
+    0.5
+  ],
+  "hrex_alphas": [
+    0.75,
+    0.8125,
+    0.875,
+    0.9375,
+    0.96875,
+    1.0
+  ],
+  "ancestors": [
+    "ancestor-000",
+    "ancestor-001",
+    "ancestor-002"
+  ],
+  "depths": [
+    "B",
+    "I"
+  ],
+  "counts": {
+    "fixed_jobs": 18,
+    "hrex_groups": 6,
+    "hrex_replicas": 36
+  },
+  "model_sha256": {
+    "ini": "e939ed6e646bc190a869660d8d6f3f90666a18b877820403235077b934156e33",
+    "fin": "75c5f369051e0dcae0a4f99e481ccebcf4ef180b90f9435baf075f23c6f511ee"
+  },
+  "source_sha256": {
+    "ancestor-000": "8d2582d10face6da323b0f06d3c4e8bae8afbf21dc8e30a0924a51e9604c062c",
+    "ancestor-001": "78ca83f527628bf19d9abd8749c40268b3cc8bb7c3843fe6dc85fd8e9b6636ab",
+    "ancestor-002": "96c1cc13fbe3a91b67c20a91af1b01e42e3d42ced24fe2c2e3faeb8a1d01d427"
+  },
+  "ipi_patch": {
+    "source": "/public/home/yyang/Applications/i-pi/lib/python3.11/site-packages/ipi/engine/ensembles.py",
+    "file": "ipi_patch/ensembles.py",
+    "sha256": "161c25be7e1a5d2435b293e589c13d6ffa31822f6bea946a8961a0594edea9f8"
+  }
+}
