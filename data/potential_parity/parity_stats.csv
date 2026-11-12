@@ -1,0 +1,5 @@
+state,dataset,potential,n_frames,n_atoms,e_bias_mev_per_atom,e_scatter_mev_per_atom,e_rmse_mev_per_atom,e_mae_mev_per_atom,f_rmse_mev_per_A,f_mae_mev_per_A,f_bias_mev_per_A,n_force_components
+reactant,train,ini,6478,1710822,-0.034,2.749,2.749,2.131,12.09,7.79,0.001,5132466
+reactant,validation,ini,431,165073,1.877,0.216,1.889,1.877,15.84,9.22,0.006,495219
+product,train,fin,26651,7087856,0.157,3.897,3.9,3.118,42.11,20.47,0.004,21263568
+product,validation,fin,428,163924,6.037,0.49,6.056,6.037,36.59,15.29,0.005,491772
