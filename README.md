@@ -77,6 +77,15 @@ Verify the package with
 sha256sum -c checksums.sha256
 ```
 
+## License
+
+The data in `data/`, and the figures derived from it, are released under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0); see
+`LICENSE`. The scripts in `code/` are released under the MIT License; see
+`code/LICENSE`.
+
+Copyright (c) 2026 Yun Yang, Gang Fu, Xiamen University.
+
 ## Contact
 
 Gang Fu, College of Chemistry and Chemical Engineering, Xiamen University —
