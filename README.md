@@ -21,7 +21,7 @@ figures; it is **not** a full archive of the MD/DFT production runs.
 | `data/electronic_structure/` | 8 | 124 kB | DFT/model gaps, low-η validation, matched core, singlet–triplet, finite field, state decomposition. Fig. 4b, Fig. S12/S13, Table S7–S10 |
 | `data/potential_parity/` | 9 | 10 MB | Energy and force parity of the two potentials. Fig. S1/S2 |
 | `data/figure_assets/` | 2 | 2.1 MB | Input artwork for the Fig. 1a schematic and the Fig. 4b spin-density inset |
-| `inputs/` | 32 | 35 MB | Potential checkpoints, training configurations, HREX and fixed-`\alpha` i-PI/PLUMED inputs, starting structures. See `inputs/README.md` |
+| `inputs/` | 29 | 23 MB | Potential checkpoints, training configurations, HREX and fixed-`\alpha` i-PI/PLUMED inputs, starting structures. See `inputs/README.md` |
 | `code/` | 3 | 126 kB | `make_figures.py`, `variance_decomposition.py`, `crossover_sumrule.py` |
 
 `manifest.json` lists every file with its purpose, byte count, SHA-256 and the

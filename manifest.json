@@ -3,10 +3,10 @@
  "created": "2026-11-12",
  "scope": "Simulation inputs, potential checkpoints, and the frozen analysis data for the 4 main-text figures, 17 SI figures and Tables S1-S13 of the ACS manuscript. Not a full archive of raw MD/DFT output.",
  "data_file_count": 60,
- "input_file_count": 30,
+ "input_file_count": 29,
  "code_file_count": 3,
  "data_bytes": 26779833,
- "input_bytes": 35407537,
+ "input_bytes": 23953402,
  "code_bytes": 125623,
  "files": [
   {
@@ -599,8 +599,8 @@
    "category": "fixed-alpha",
    "kind": "input",
    "used_for": "PLUMED depth restraint for the fixed-alpha run",
-   "bytes": 57850,
-   "sha256": "e19d2d83344f408af730567990980ee934bf38e24989021ef1b903bb9bdedd98",
+   "bytes": 57517,
+   "sha256": "0f5f2a2e69d93444f7f1c1ce68b3b1da6ddce176e85c3fb9c6b6a18e4d731a25",
    "source": "/public/home/yyang/workspace/hydrated-electron"
   },
   {
@@ -689,8 +689,8 @@
    "category": "hrex",
    "kind": "input",
    "used_for": "PLUMED restraint input, replica r00.dat",
-   "bytes": 57854,
-   "sha256": "579b432d79a68e9c973eedc9f9dc5e03131cc97b08004e70e6ccb369cc7bcd2a",
+   "bytes": 57521,
+   "sha256": "ba0f07c9eea1d7f55ebcfdf8bbd68110b07bf032eee3173a9d123b8597310262",
    "source": "/public/home/yyang/workspace/hydrated-electron"
   },
   {
@@ -698,8 +698,8 @@
    "category": "hrex",
    "kind": "input",
    "used_for": "PLUMED restraint input, replica r01.dat",
-   "bytes": 57854,
-   "sha256": "542002a51e053fdc3606e32c74736c0af5e5913a8774f3136c4ffbc1381642ef",
+   "bytes": 57521,
+   "sha256": "a5b0f9878877c8023ed4e2a85ca1ee39667c7a150b106bb1df64d0b475ebfc3e",
    "source": "/public/home/yyang/workspace/hydrated-electron"
   },
   {
@@ -707,8 +707,8 @@
    "category": "hrex",
    "kind": "input",
    "used_for": "PLUMED restraint input, replica r02.dat",
-   "bytes": 57854,
-   "sha256": "3ab827f8a6a1c781f0e41c5000fdc7f01495b5d7ff5dfb31b8f4bdc84c9a0ba5",
+   "bytes": 57521,
+   "sha256": "a938777b2088c0df59764875dbadb3e413e774777458a9b319a268949daa6632",
    "source": "/public/home/yyang/workspace/hydrated-electron"
   },
   {
@@ -716,8 +716,8 @@
    "category": "hrex",
    "kind": "input",
    "used_for": "PLUMED restraint input, replica r03.dat",
-   "bytes": 57854,
-   "sha256": "c1b5a88912bbce635018441357268de8845dcc0830e9b8d53f9f145682ced129",
+   "bytes": 57521,
+   "sha256": "917ed463b16ca69e1f0c7cb1d7605db965738b9cb9b74e1ec12cfe6566b4bc4a",
    "source": "/public/home/yyang/workspace/hydrated-electron"
   },
   {
@@ -725,8 +725,8 @@
    "category": "hrex",
    "kind": "input",
    "used_for": "PLUMED restraint input, replica r04.dat",
-   "bytes": 57854,
-   "sha256": "cd437e607db9197ab4488c9f275a302b89dbbf173a24aaf3b237cd3cb8ef5604",
+   "bytes": 57521,
+   "sha256": "7c8e941a441e48ad7d12f4d52c55cf90a93919e698aa2163957fa1d5e95629ff",
    "source": "/public/home/yyang/workspace/hydrated-electron"
   },
   {
@@ -734,8 +734,8 @@
    "category": "hrex",
    "kind": "input",
    "used_for": "PLUMED restraint input, replica r05.dat",
-   "bytes": 57854,
-   "sha256": "5b9011d996411cebbf0e8b10da0d0574a7073e668cf89051d1d4c412ab90c183",
+   "bytes": 57521,
+   "sha256": "774753141126eb46bc8c2d563c401b4d7181149d8b871875b75c66983587482f",
    "source": "/public/home/yyang/workspace/hydrated-electron"
   },
   {
@@ -743,26 +743,17 @@
    "category": "hrex",
    "kind": "input",
    "used_for": "PLUMED restraint input, replica r06.dat",
-   "bytes": 57854,
-   "sha256": "c50bda4708431667be4061ffb4a524a502de31af157a58d8dd4af972b3042052",
+   "bytes": 57521,
+   "sha256": "91854899e6e693912748a61cbd40c6ec3afeff07da6c7ea763d806a222ee9f35",
    "source": "/public/home/yyang/workspace/hydrated-electron"
   },
   {
-   "path": "inputs/potentials/MACE-fin-v4-hrex.model",
+   "path": "inputs/potentials/MACE-fin.model",
    "category": "potentials",
    "kind": "input",
-   "used_for": "Product-state potential used to generate the HREX trajectories behind every trajectory-based result in the paper",
+   "used_for": "Product-state potential used for all production sampling",
    "bytes": 11450895,
    "sha256": "75c5f369051e0dcae0a4f99e481ccebcf4ef180b90f9435baf075f23c6f511ee",
-   "source": "/public/home/yyang/workspace/hydrated-electron"
-  },
-  {
-   "path": "inputs/potentials/MACE-fin-v5.model",
-   "category": "potentials",
-   "kind": "input",
-   "used_for": "Product-state potential retrained with additional data; evaluated in Fig. S1/S2 panels (b),(d) and the SI parity table",
-   "bytes": 11451471,
-   "sha256": "d087a79114081076d8f3ea023bc1eb653d8bffe8c1e54877e8120029079dadf9",
    "source": "/public/home/yyang/workspace/hydrated-electron"
   },
   {
