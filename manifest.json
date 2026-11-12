@@ -46,7 +46,7 @@
    "source": "/public/home/yyang/workspace/hydrated-electron/04.mlmd/03.finite-reorganization/04_models/transfer_validation/runs/20261025_hrex_mbar_v1/figures/density_validation_source_data/matched_records.csv"
   },
   {
-   "path": "data/electronic_structure/dft_gap_moments_357.csv",
+   "path": "data/electronic_structure/dft_gap_moments.csv",
    "category": "electronic_structure",
    "kind": "data",
    "used_for": "Table S7; reference/model gap moments and regressions",
@@ -55,13 +55,22 @@
    "source": "/public/home/yyang/workspace/hydrated-electron/04.mlmd/03.finite-reorganization/06.validation_inputs/analysis/repair_20261030/dft_gap_moments_357.csv"
   },
   {
-   "path": "data/electronic_structure/dft_gap_table_357.csv",
+   "path": "data/electronic_structure/dft_gap_table.csv",
    "category": "electronic_structure",
    "kind": "data",
    "used_for": "Table S7; configuration-resolved reference/model gaps",
    "bytes": 72921,
    "sha256": "126ef69747e91f2a0def9a2bed3de028f65e78cbf7d7c7f72f6b7c7c382d79ab",
    "source": "/public/home/yyang/workspace/hydrated-electron/04.mlmd/03.finite-reorganization/06.validation_inputs/analysis/repair_20261030/dft_gap_table_357.csv"
+  },
+  {
+   "path": "data/electronic_structure/finite-field-dft.csv",
+   "category": "electronic_structure",
+   "kind": "data",
+   "used_for": "Fig. 4b and the SI finite-field analysis",
+   "bytes": 11720,
+   "sha256": "18e184d6e1206710cef30087b65c6cf96f745e63568a9e2e9b2b2c00dc36589e",
+   "source": "/public/home/yyang/workspace/hydrated-electron/04.mlmd/03.finite-reorganization/05_extensions/finite_field/analysis/master_52cases.csv"
   },
   {
    "path": "data/electronic_structure/loweta_model_vs_dft.csv",
@@ -71,15 +80,6 @@
    "bytes": 17285,
    "sha256": "443a2a5ebef6aa769891409e8080ee0136a3e33c164082470c40d70049a6338e",
    "source": "/public/home/yyang/workspace/hydrated-electron/04.mlmd/03.finite-reorganization/06.validation_inputs/loweta/loweta_model_vs_dft.csv"
-  },
-  {
-   "path": "data/electronic_structure/master_52cases.csv",
-   "category": "electronic_structure",
-   "kind": "data",
-   "used_for": "Fig. 4b and the SI finite-field analysis",
-   "bytes": 11720,
-   "sha256": "18e184d6e1206710cef30087b65c6cf96f745e63568a9e2e9b2b2c00dc36589e",
-   "source": "/public/home/yyang/workspace/hydrated-electron/04.mlmd/03.finite-reorganization/05_extensions/finite_field/analysis/master_52cases.csv"
   },
   {
    "path": "data/electronic_structure/panel_gaps.csv",
@@ -238,7 +238,7 @@
    "path": "data/potential_parity/product/parity_forces_sample_train.csv",
    "category": "potential_parity",
    "kind": "data",
-   "used_for": "Fig. S1/S2, product-state potential, parity_forces_sample_train set: a uniform 1/n per-component reference/predicted values",
+   "used_for": "Fig. S1/S2, reactant-state potential, parity_forces_sample_train set: a uniform 1/n per-component reference/predicted values",
    "bytes": 1497219,
    "sha256": "0c85e8bf3dfd8a376b846b74e7a046ae3336c91329cfa21d7d36d883ad6de711",
    "source": "derived from the frozen extxyz archives"
@@ -247,7 +247,7 @@
    "path": "data/potential_parity/product/parity_forces_sample_validation.csv",
    "category": "potential_parity",
    "kind": "data",
-   "used_for": "Fig. S1/S2, product-state potential, parity_forces_sample_validation set: a uniform 1/n per-component reference/predicted values",
+   "used_for": "Fig. S1/S2, reactant-state potential, parity_forces_sample_validation set: a uniform 1/n per-component reference/predicted values",
    "bytes": 1475238,
    "sha256": "5312b6af67906e03cc8f9a9dd191e19df8e5ee90434656cef858c318435e5b90",
    "source": "derived from the frozen extxyz archives"
@@ -256,7 +256,7 @@
    "path": "data/potential_parity/product/parity_frames_train.csv",
    "category": "potential_parity",
    "kind": "data",
-   "used_for": "Fig. S1/S2, product-state potential, parity_frames_train set: per-frame reference/predicted values",
+   "used_for": "Fig. S1/S2, reactant-state potential, parity_frames_train set: per-frame reference/predicted values",
    "bytes": 1464100,
    "sha256": "c4990b9c0bb0b573222cd143cc75a7fbbb0b535602db329b1a82c34655b19300",
    "source": "derived from the frozen extxyz archives"
@@ -265,7 +265,7 @@
    "path": "data/potential_parity/product/parity_frames_validation.csv",
    "category": "potential_parity",
    "kind": "data",
-   "used_for": "Fig. S1/S2, product-state potential, parity_frames_validation set: per-frame reference/predicted values",
+   "used_for": "Fig. S1/S2, reactant-state potential, parity_frames_validation set: per-frame reference/predicted values",
    "bytes": 22638,
    "sha256": "6217d11785e61c1d18dcef9851abeb7480eeb381396d8f758cda9cccb2e36c97",
    "source": "derived from the frozen extxyz archives"
