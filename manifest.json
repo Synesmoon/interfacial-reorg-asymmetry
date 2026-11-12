@@ -3,10 +3,10 @@
  "created": "2026-11-12",
  "scope": "Simulation inputs, potential checkpoints, and the frozen analysis data for the 4 main-text figures, 17 SI figures and Tables S1-S13 of the ACS manuscript. Not a full archive of raw MD/DFT output.",
  "data_file_count": 60,
- "input_file_count": 29,
+ "input_file_count": 27,
  "code_file_count": 3,
  "data_bytes": 26779833,
- "input_bytes": 23953402,
+ "input_bytes": 1051612,
  "code_bytes": 125623,
  "files": [
   {
@@ -745,24 +745,6 @@
    "used_for": "PLUMED restraint input, replica r06.dat",
    "bytes": 57521,
    "sha256": "91854899e6e693912748a61cbd40c6ec3afeff07da6c7ea763d806a222ee9f35",
-   "source": "/public/home/yyang/workspace/hydrated-electron"
-  },
-  {
-   "path": "inputs/potentials/MACE-fin.model",
-   "category": "potentials",
-   "kind": "input",
-   "used_for": "Product-state potential used for all production sampling",
-   "bytes": 11450895,
-   "sha256": "75c5f369051e0dcae0a4f99e481ccebcf4ef180b90f9435baf075f23c6f511ee",
-   "source": "/public/home/yyang/workspace/hydrated-electron"
-  },
-  {
-   "path": "inputs/potentials/MACE-ini.model",
-   "category": "potentials",
-   "kind": "input",
-   "used_for": "Reactant-state potential (charge -1, spin 0); all production sampling and Fig. S1/S2 panels (a),(c)",
-   "bytes": 11450895,
-   "sha256": "e939ed6e646bc190a869660d8d6f3f90666a18b877820403235077b934156e33",
    "source": "/public/home/yyang/workspace/hydrated-electron"
   },
   {

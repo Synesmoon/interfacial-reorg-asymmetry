@@ -1,27 +1,24 @@
 # Input files
 
-Simulation inputs and the potential checkpoints behind the manuscript. Every
-file is the original used in production, unmodified apart from renaming.
+Simulation inputs for the manuscript. Every file is the original used in
+production, unmodified apart from renaming.
 
 ## potentials/
 
 | file | what it is |
 |---|---|
-| `MACE-ini.model` | Reactant-state potential, closed-shell OH`^{-}`(aq), charge −1, spin 0 |
-| `MACE-fin.model` | Product-state potential, triplet OH`^{•}` + e`^{-}` (charge −1, spin 2) and doublet (spin 1) |
-| `config-ini.yaml` | MACE training configuration, reactant |
-| `config-fin.yaml` | MACE training configuration, product |
+| `config-ini.yaml` | MACE training configuration, reactant-state potential |
+| `config-fin.yaml` | MACE training configuration, product-state potential |
 
-Both potentials use the `MACELES` architecture (`hidden_irreps: 128x0e + 128x1o`,
-`r_max: 5.0`), energy and force weights 40 and 1000 rising to 500 and 500 in
-stage two, and the same reference energies. The `.model` files are plain e3nn
-checkpoints and load with `mace.calculators.MACECalculator` (MACE 0.3.16):
+The two potentials describe the closed-shell OH`^{-}`(aq) state (charge −1,
+spin 0) and the product state, triplet OH`^{•}` + e`^{-}` (charge −1, spin 2)
+plus the doublet (spin 1). Both use the `MACELES` architecture
+(`hidden_irreps: 128x0e + 128x1o`, `r_max: 5.0`), energy and force weights 40
+and 1000 rising to 500 and 500 in stage two, and the same reference energies.
 
-```python
-from mace.calculators import MACECalculator
-calc = MACECalculator(model_paths=["MACE-fin.model"], device="cpu",
-                      default_dtype="float64")
-```
+The trained checkpoints (`.model` files, plain e3nn checkpoints readable by
+`mace.calculators.MACECalculator`, MACE 0.3.16) are not distributed here; they
+are available from the corresponding author on request.
 
 ## hrex/
 
