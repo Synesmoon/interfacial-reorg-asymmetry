@@ -1,0 +1,91 @@
+{
+  "model_meta": {
+    "grid": [
+      90,
+      90,
+      260
+    ],
+    "device": "cuda",
+    "branch": 0,
+    "multiplicity": 3,
+    "charge": -1.0,
+    "oh_pair": [
+      83,
+      84
+    ],
+    "targets": {
+      "rho_e": {
+        "logZ": 0.8651721452154524,
+        "integral_over_A3": 0.9988082271781223,
+        "max": 0.10196896642446518,
+        "p999": 0.015487463122234191
+      },
+      "rho_OH": {
+        "logZ": 3.4742431595884002,
+        "integral_over_A3": 0.9982413411584616,
+        "max": 3.1649153232574463,
+        "p999": 0.005147875971161323
+      }
+    },
+    "cell_a": [
+      15.577685896589717,
+      15.577685896589717,
+      44.99994305621421
+    ],
+    "electron_center_model": [
+      13.34106640139506,
+      2.0022503469644906,
+      23.110180429458108
+    ]
+  },
+  "grid": [
+    90,
+    90,
+    260
+  ],
+  "electron_center_model_before": [
+    13.34106640139506,
+    2.0022503469644906,
+    23.110180429458108
+  ],
+  "integer_voxel_shift": [
+    -32,
+    33,
+    -4
+  ],
+  "physical_shift_A": [
+    -5.5387327632318994,
+    5.7118181620828965,
+    -0.6923068162494493
+  ],
+  "electron_center_after": [
+    7.802333638163162,
+    7.714068509047387,
+    22.41787361320866
+  ],
+  "rho_oh_center_after": [
+    1.7773695288224693,
+    14.200677212356482,
+    14.261903074408737
+  ],
+  "electron_radical_center_distance_A": 12.037281271884487,
+  "iso_unit": "e/bohr^3 (model densities converted from 1/A^3 by bohr_ang^3)",
+  "iso_levels": {
+    "dft_spin_positive": 0.0008,
+    "dft_spin_negative": -0.0008,
+    "model_rho_e": 0.0008,
+    "model_rho_OH": 0.0008
+  },
+  "whole_molecule_wrapping": true,
+  "rendered_atom_count": 359,
+  "explicit_bonds": 239,
+  "material_type": "AOShiny",
+  "view_params": {
+    "rotate_y_deg": 85,
+    "rotate_x_deg": -22,
+    "rotate_z_deg": 15,
+    "scale_by": 1.4
+  },
+  "geometry": "dft_s1.00000_dI_a002_p19",
+  "model_seed": 2026101411
+}

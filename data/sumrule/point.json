@@ -15,7 +15,7 @@
     "dp": 0.317076345363097,
     "deps_per_dp": 1.0895112970906518,
     "mix_share_R": 0.20057367654137442,
-    "eta_star": NaN,
+    "eta_star": null,
     "path_rel_resid": 3.1619497406531837e-06,
     "monotone_p": true,
     "ess_min": 911.6680433187303,

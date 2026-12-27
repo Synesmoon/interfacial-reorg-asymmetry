@@ -1,19 +1,7 @@
 #!/usr/bin/env python3
 """Variance decomposition of the reaction gap along d(OH-e), per alpha.
 
-Scientific statement
---------------------
-A KL chain rule of the form D_KL(p_T||p_R) = D_KL(p_T(d)||p_R(d)) + E[...]
-is NOT usable for this system. The two electronic endpoints are disjoint in d:
-at alpha=0 the excess density sits on the hydroxide (median d = 0.66 A in B,
-0.87 A in I, max 2.07/4.25 A), while at alpha=1 the electron is separated
-(median 3.04 A in B with a 10 A tail). The R-side density at large d is zero by
-construction, so the population KL diverges and any finite value is a binning
-artifact. There is no cross-endpoint overlap in this coordinate, so that
-decomposition is ill-posed rather than merely imprecise.
-
-What is well posed is the law of total variance at each alpha, inside one
-equilibrium ensemble:
+At each Hamiltonian the law of total variance gives
 
     V_a = E_{p_a(d)} Var(eps | d)  +  Var_{p_a(d)} E(eps | d)
         = V_within(a)             +  V_between(a)
@@ -27,16 +15,9 @@ directed reorganization splits lambda_R and lambda_F identically:
     lambda_F = beta*int (1-a)*V_a da
              = beta*int (1-a)*V_within da + beta*int (1-a)*V_between da
 
-A between-term excess means the interface changes WHICH d values are populated
-(population selection). A within-term excess means, at fixed d, the environment
-changes the gap response itself (conditional-response change). This is the
-question the KL decomposition was meant to answer, asked in a form that has an
-answer.
-
-The bin count K is part of the estimand: V_between grows with K as the
-partition resolves the conditional mean, saturating at the scale on which d
-actually controls eps. The K ladder therefore tests whether a low-dimensional
-d dependence exists, rather than presupposing one.
+The between term measures the variance of the conditional mean across
+distance bins. The within term measures the remaining conditional variance.
+The bin ladder probes sensitivity to this partition.
 
 Inputs: MBAR weights at every alpha on the frame pool that carries d.
 Outputs: per (depth, K) scalar table; per-alpha V_within/V_between; bootstrap.
@@ -59,11 +40,9 @@ KB = 8.617333262145e-5
 T = 330.0
 BETA = 1.0 / (KB * T)
 
-RUNS = Path("/public/home/yyang/workspace/hydrated-electron/04.mlmd/"
-            "03.finite-reorganization/04_models/transfer_validation/runs")
-BASE = RUNS / "20261025_hrex_mbar_v1"
-FRAMES = BASE / "outputs/frames.csv.gz"
-MOM_A0 = BASE / "outputs/mom_fixed_alpha0.csv"
+BASE = Path(__file__).resolve().parents[1] / "data/trajectory"
+FRAMES = BASE / "frames.csv.gz"
+MOM_A0 = BASE / "mom_fixed_alpha0.csv"
 
 BIN_LADDER = (2, 4, 6, 8, 10, 12, 16, 20, 24)
 BLOCK_PS = 5.0
@@ -73,7 +52,7 @@ D_MAX = 14.0
 
 def load_d():
     parts = []
-    for f in sorted((BASE / "outputs").glob("mom_ancestor-*_*.csv")):
+    for f in sorted(BASE.glob("mom_ancestor-*_*.csv")):
         parts.append(pd.read_csv(f, usecols=["run_id", "step", "depth",
                                              "oh_e_distance_A", "ok"]))
     parts.append(pd.read_csv(MOM_A0, usecols=["run_id", "step", "depth",

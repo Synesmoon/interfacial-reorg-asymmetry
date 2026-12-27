@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Population-transfer sum rule for the directed reorganization works.
 
-Date: 2026-11-05. Additive, read-only analysis of frozen tables.
-No MD, no DFT, no scheduler submission.
+Read the reference data and write new estimates under outputs/sumrule.
 
 Exact relations (H_eta = H_R + eta*eps, T = 330 K, eps = H_T - H_R in eV)
 -------------------------------------------------------------------------
@@ -23,32 +22,27 @@ The same covariance is the gain to a basin-selective bias b,
 d<eps>/db = -beta p(1-p) Delta_eps. Both hold exactly for the MBAR-reweighted
 estimator; the dense-grid comparison is a quadrature check.
 
-Part A: production full-path profile (20261030 dense_path_full.csv), centroid
+Part A: production full-path profile (dense_path_full.csv), centroid
 of the interfacial variance increase and the chord area of mu(eta).
-Part B: the d-bearing pool and loader of 20261029_kl_decomposition_tabs_v1,
-identical to 20261103_twostate_mechanism_check_v1, on a dense eta grid over
+Part B: the archived separation analysis on a dense eta grid over
 0.875 <= eta <= 1, where both classes are populated on the product side.
 """
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-RUNS = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(RUNS / "20261029_kl_decomposition_tabs_v1/scripts"))
-import variance_decomposition as vd  # noqa: E402
+import variance_decomposition as vd
 
 HERE = Path(__file__).resolve().parents[1]
-OUT = HERE / "outputs"
-DENSE = RUNS / "20261030_thermo_boot_v1/outputs/dense_path_full.csv"
-NOV3 = RUNS / "20261103_twostate_mechanism_check_v1/outputs/mixing_work_product_window.csv"
-PMF = RUNS / "20261031_pmf_d_v1/outputs"
+OUT = HERE / "outputs/sumrule"
+DENSE = HERE / "data/thermodynamics/dense_path_full.csv"
+PMF = HERE / "data/population"
+NOV3 = PMF / "mixing_work_product_window.csv"
 BETA = vd.BETA
 CUT = 6.0
 WIN = (0.875, 1.0)
@@ -205,10 +199,6 @@ def resample(df, rng):
     return pd.concat(parts, ignore_index=True)
 
 
-def sha(p):
-    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--boot", type=int, default=200)
@@ -216,12 +206,11 @@ def main():
     ap.add_argument("--summarize-only", action="store_true",
                     help="recompute intervals from saved boot_{B,I}.csv only")
     args = ap.parse_args()
+    OUT.mkdir(parents=True, exist_ok=True)
     if args.summarize_only:
-        write_intervals({d: pd.read_csv(OUT / f"boot_{d}.csv") for d in ("B", "I")})
-        write_manifest()
+        write_intervals({d: pd.read_csv(HERE / "data/sumrule" / f"boot_{d}.csv") for d in ("B", "I")})
         print("done (summarize-only)", flush=True)
         return
-    OUT.mkdir(parents=True, exist_ok=True)
 
     A = centroid_part()
     (OUT / "centroid_full_path.json").write_text(json.dumps(A, indent=2))
@@ -253,7 +242,9 @@ def main():
         sf.update(ladder(w_f, x, d, eta_f))
         sf.update(n_frames=int(len(df)), grid=len(eta_f))
         sf["coarse_minus_fine_S_mix"] = sc["S_mix"] - sf["S_mix"]
-        point[dep] = sf
+        point[dep] = dict(sf)
+        if not np.isfinite(sf['eta_star']):
+            point[dep]['eta_star'] = None
         tab_f.assign(depth=dep).to_csv(OUT / f"dense_window_{dep}.csv", index=False)
         states.append(st.assign(depth=dep))
         print(dep, json.dumps(sf, indent=1), flush=True)
@@ -284,13 +275,12 @@ def main():
         print(dep, "replicates", len(recs), flush=True)
 
     pd.concat(states).to_csv(OUT / "states_window.csv", index=False)
-    (OUT / "point.json").write_text(json.dumps(point, indent=2, default=float))
+    (OUT / "point.json").write_text(json.dumps(point, indent=2, default=float, allow_nan=False))
 
     if args.boot <= 0 or boots["B"].empty or boots["I"].empty:
         print("point estimates only", flush=True)
         return
     write_intervals(boots)
-    write_manifest()
     print("done", flush=True)
 
 
@@ -313,13 +303,6 @@ def write_intervals(boots):
         rows.append(dict(quantity="monotone_p_fraction", which=dep, n=len(b),
                          median=float(b.monotone_p.astype(bool).mean()), lo=np.nan, hi=np.nan))
     pd.DataFrame(rows).to_csv(OUT / "intervals.csv", index=False)
-
-
-def write_manifest():
-    src = [DENSE, NOV3, vd.FRAMES, vd.MOM_A0, Path(vd.__file__), Path(__file__),
-           *sorted((vd.BASE / "outputs").glob("mom_ancestor-*_*.csv")),
-           PMF / "pmf_twostate_B.csv", PMF / "pmf_twostate_I.csv"]
-    (OUT / "input_sha256.json").write_text(json.dumps({str(p): sha(p) for p in src}, indent=2))
 
 
 if __name__ == "__main__":

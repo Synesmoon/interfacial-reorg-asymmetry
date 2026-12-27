@@ -1,0 +1,33 @@
+<simulation verbosity='high'>
+  <ffplumed name='plumed'>
+    <file mode='xyz' units='angstrom' cell_units='angstrom'> init.xyz </file>
+    <plumed_dat> plumed/plumed.dat </plumed_dat>
+    <plumed_extras> [ d_def, cn_sel, DEN, drest.bias ] </plumed_extras>
+  </ffplumed>
+  <ffsocket name='mace-ini' mode='unix' pbc='True'>
+    <address>fr3-fixed-000-M-a00-a0-ini</address><latency>1e-3</latency>
+  </ffsocket>
+  <ffsocket name='mace-fin' mode='unix' pbc='True'>
+    <address>fr3-fixed-000-M-a00-a0-fin</address><latency>1e-3</latency>
+  </ffsocket>
+  <total_steps>230000</total_steps>
+  <prng><seed>2026122400</seed></prng>
+  <output prefix='simulation'>
+    <properties filename='out' stride='100'>
+      [ step, time{picosecond}, conserved{electronvolt}, temperature{kelvin}, kinetic_md{electronvolt}, potential{electronvolt}, pressure_md{megapascal}, ensemble_bias{electronvolt}, pot_component_raw(0){electronvolt}, pot_component_raw(1){electronvolt} ]
+    </properties>
+    <trajectory filename='pos' stride='500' format='ase'> positions </trajectory>
+    <trajectory filename='xc' stride='500' format='ase'> x_centroid </trajectory>
+    <trajectory filename='colvar' stride='100' bead='0' extra_type='d_def,cn_sel,DEN,drest.bias'> extras_bias </trajectory>
+    <checkpoint stride='100'/>
+  </output>
+  <smotion mode='dummy'></smotion>
+  <system>
+    <initialize nbeads='1'><file mode='ase'> init.xyz </file><velocities mode='thermal' units='kelvin'> 330.0 </velocities>
+      <cell units='angstrom'> [15.5776997870,0.0000000000,0.0000000000,0.0000000000,15.5776997870,0.0000000000,0.0000000000,0.0000000000,44.9999993847] </cell>
+    </initialize>
+    <forces>      <force forcefield='mace-ini' weight='1.00000000'></force>      <force forcefield='mace-fin' weight='0.00000000'></force></forces>
+    <ensemble><temperature units='kelvin'>330.0</temperature><bias><force forcefield='plumed' nbeads='1'><interpolate_extras> [ d_def, cn_sel, DEN, drest.bias ] </interpolate_extras></force></bias></ensemble>
+    <motion mode='dynamics'><dynamics mode='nvt' splitting='baoab'><timestep units='femtosecond'>0.5</timestep><thermostat mode='svr'><tau units='femtosecond'>100</tau></thermostat></dynamics></motion>
+  </system>
+</simulation>

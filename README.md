@@ -1,93 +1,79 @@
-# Charge Relocation Amplifies Interfacial Reorganization Asymmetry — data package
+# Charge–Solvent Population Exchange Drives Directional Electron-Transfer Reorganization at Aqueous Interfaces
 
-Figure-level data for the manuscript *Charge Relocation Amplifies Interfacial
-Reorganization Asymmetry* (Yun Yang, Gang Fu; Xiamen University).
+Yun Yang and Gang Fu, Xiamen University
 
-This repository supports the four main-text figures, the seventeen Supporting
-Information figures (S1–S17) and Tables S1–S13. It contains the simulation
-inputs, the potential checkpoints, and the frozen analysis outputs of those
-figures; it is **not** a full archive of the MD/DFT production runs.
+This repository contains the trajectory observables, figure data, numerical
+analyses and representative simulation inputs for Figures 1–6, Figures
+S1–S17 and Tables S1–S23. The [reference checks](data/reference_checks/README.md)
+document differences between the manuscript tables and the underlying records.
+The [three-depth analysis](data/three_depths/README.md) distinguishes the
+original depth forecast, conditional predictions and work bounds.
 
-## Contents
+## Reproduce the figures
 
-| Path | Files | Size | Purpose |
-|---|---:|---:|---|
-| `data/thermodynamics/` | 10 | 127 kB | Per-state gap moments, free energies, directed works, dense path, interval decomposition, identity checks. Fig. 1–2, Fig. S3–S7, Tables S1–S5 |
-| `data/trajectory/` | 10 | 15 MB | Per-frame gaps, truncation, per-state intervals, OH–electron geometric descriptors. Fig. 3a, Fig. 4a, Fig. S10/S11 |
-| `data/geometry/` | 3 | 33 kB | Direct endpoint averages, overlap matrix and spectral gaps. Table S6 |
-| `data/density_validation/` | 1 | 155 kB | Density model against DFT, configuration by configuration. Fig. S8/S9 |
-| `data/population/` | 7 | 320 kB | Separation free-energy surfaces, compact–separated populations, bootstrap, sum-rule closure. Fig. 3b, Fig. S15–S17 |
-| `data/sumrule/` | 10 | 985 kB | Population-transfer sum rule, mixing third moment, binning dependence, frozen SI values. Table S3, S11–S13 |
-| `data/electronic_structure/` | 8 | 124 kB | DFT/model gaps, low-η validation, matched core, singlet–triplet, finite field, state decomposition. Fig. 4b, Fig. S12/S13, Table S7–S10 |
-| `data/potential_parity/` | 9 | 10 MB | Energy and force parity of the two potentials. Fig. S1/S2 |
-| `data/figure_assets/` | 2 | 2.1 MB | Input artwork for the Fig. 1a schematic and the Fig. 4b spin-density inset |
-| `inputs/` | 27 | 130 kB | Potential training configurations, HREX and fixed-`\alpha` i-PI/PLUMED inputs, starting structures. See `inputs/README.md` |
-| `code/` | 3 | 126 kB | `make_figures.py`, `variance_decomposition.py`, `crossover_sumrule.py` |
-
-`manifest.json` lists every file with its purpose, byte count, SHA-256 and the
-absolute path it was copied from in the original project tree.
-
-## Potential parity data (Fig. S1/S2)
-
-The two potentials were evaluated on four frozen extxyz archives: the reactant
-potential on 6,478 training and 431 held-out configurations, the product
-potential on 26,651 training and 428 held-out configurations. Each archive
-carries the reference energy in its comment line and the reference and
-predicted force of every atom in columns 5–7 and 8–10.
-
-Those archives total 1.38 GB, which exceeds what a Git repository can hold, so
-they are replaced here by two derived tables per evaluation:
-
-- `parity_frames_{train,validation}.csv` — one row per frame: atom count,
-  reference and predicted energy per atom, the energy error in meV/atom, and
-  the force RMSE, MAE and bias of that frame in meV/Å. This is exactly the
-  data behind every point of Fig. S1.
-- `parity_forces_sample_{train,validation}.csv` — a uniform 1/*n* sample of
-  force components (about 10^5 per panel), reference against predicted, which
-  reproduces the scatter clouds of Fig. S2.
-
-`parity_stats.csv` holds the panel statistics computed over **all** frames and
-all force components, not over the sample:
-
-| State | Set | Frames | Atoms | Energy bias | Scatter | Force RMSE | Force MAE |
-|---|---|---:|---:|---:|---:|---:|---:|
-| reactant | training | 6,478 | 1,710,822 | −0.03 | 2.75 | 12.09 | 7.79 |
-| reactant | held-out | 431 | 165,073 | +1.88 | 0.22 | 15.84 | 9.22 |
-| product | training | 26,651 | 7,087,856 | +0.16 | 3.90 | 42.11 | 20.47 |
-| product | held-out | 428 | 163,924 | +6.04 | 0.49 | 36.59 | 15.29 |
-
-Energy values in meV/atom, force values in meV/Å. These reproduce the numbers
-quoted in the SI to better than 0.1 %.
-
-The full per-atom force archives are available from the corresponding author
-on request.
-
-## Code
-
-The three scripts are the unmodified files that produced the figures and
-tables; they keep their original absolute paths and read from the project
-tree, not from this repository. To use them, map the files listed in
-`manifest.json` back to those paths, or point the data root at this
-repository.
-
-## Integrity
-
-Verify the package with
+Run these commands from the repository root in a Python 3.11 environment.
+The tested package versions are in `requirements.txt`. The analysis runs
+on a CPU and reads the supplied data directly.
 
 ```bash
-sha256sum -c checksums.sha256
+python -m pip install -r requirements.txt
+python code/three_depths/verify.py
+python code/make_figure.py
 ```
 
-## License
+The 23 figure PDFs appear in `figures/`. The script accepts `--only main`,
+`--only si`, `--figures Figure_3 Figure_S9`, `--output PATH`, `--png` and
+`--list`. Figure 1a and the Figure 4 inset use archived artwork. Figure S9
+uses the supplied isosurface renders. The corresponding scalar fields and
+rendering metadata accompany them.
 
-The data in `data/`, and the figures derived from it, are released under the
-Creative Commons Attribution 4.0 International License (CC BY 4.0); see
-`LICENSE`. The scripts in `code/` are released under the MIT License; see
-`code/LICENSE`.
+## Find the data
 
-Copyright (c) 2026 Yun Yang, Gang Fu, Xiamen University.
+All paths in the table are relative to `data/`. B denotes the bulk-like
+environment, I the interface and M the intermediate depth. The interpolation
+parameter η also appears as alpha. Energies are in eV and distances in Å
+unless a file specifies other units.
 
-## Contact
+| Article or SI | Data and code |
+|---|---|
+| Figures 1–2, S3–S7 and Tables S2–S4, S6–S7 | `thermodynamics/` contains gap moments, free energies, directed works, dense paths and interval estimates. See also `trajectory/`, `sumrule/si_numbers.json` and `figure_assets/`. |
+| Table S5 and reference sampling checks | [reference_checks/](data/reference_checks/README.md) separates the transcribed Tables S5–S7 from independent calculations of cumulants, counts and sampling sensitivity. |
+| Figures 3–4, S10–S11, S15–S17 and Table S8 | `trajectory/`, `geometry/`, `population/` and `figure_assets/` cover gap distributions, separation, direct endpoint averages, two-basin populations and Jacobian-corrected profiles. |
+| Figure 5 and Tables S13–S15 | `sumrule/` contains population transfer, the third-moment decomposition, partition sensitivity and 200 bootstrap draws per depth. The two-state functions and parameters are in `code/make_figure.py`. |
+| Figure 6 and Tables S16–S21, S23 | [three_depths/](data/three_depths/README.md) contains the 4 Å data, reference predictions, independent controls, model calibration, resampling and tests of interpolation and bounds. |
+| Figures S1–S2 | `potential_parity/` contains energy pairs for every frame and sampled force components. `parity_stats.csv` uses all frames and all force components. Errors are model minus reference. |
+| Figures S8–S9 | `density_validation/` contains matched DFT and model descriptors, the three compressed cube files and the rendered panels for S9. |
+| Figures 4, S12–S14 and Tables S1, S9–S12 | `electronic_structure/` contains vacuum tests, model and reference gaps, matched-core comparisons, state energies, singlet excitations and field responses. `three_depths/singlet_pairs.csv` records the S12 selection. |
+| Table S22 | The uncertainty summary draws on the thermodynamic, electronic-structure, potential, density and population results above. |
 
-Gang Fu, College of Chemistry and Chemical Engineering, Xiamen University —
-gfu@xmu.edu.cn
+## Recalculate selected analyses
+
+These commands read the distributed data and write to `outputs/`. The
+interval-only command reads the saved draws. The last command refits MBAR
+for 200 block resamples per depth and takes longer.
+
+```bash
+python code/reference_checks.py --boot 200
+python code/jacobian_pmf.py
+python code/crossover_sumrule.py --summarize-only
+python code/crossover_sumrule.py --boot 200
+```
+
+For the 4 Å and matched-control calculations, follow the
+[recalculation instructions](data/three_depths/README.md#recalculation)
+in a writable copy. Those commands replace derived tables in place.
+The two versions of the product potential require separate gap offsets.
+The reference files in `trajectory/` already include a corrected gap column.
+
+## Scope and reuse
+
+[Simulation inputs](inputs/README.md) include MACE training configurations,
+i-PI and PLUMED examples and starting structures. Model weights, complete
+coordinate trajectories, training archives, full atomic force archives and
+electronic-structure working directories are outside this release.
+Contact Gang Fu at gfu@xmu.edu.cn for requests concerning these materials.
+
+The data and derived figures are licensed under [CC BY 4.0](LICENSE).
+The scripts are licensed under the [MIT License](code/LICENSE).
+
+Copyright © 2026 Yun Yang, Gang Fu, Xiamen University.

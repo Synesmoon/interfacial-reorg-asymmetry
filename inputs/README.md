@@ -1,7 +1,9 @@
 # Input files
 
-Simulation inputs for the manuscript. Every file is the original used in
-production, unmodified apart from renaming.
+Representative simulation inputs for the reference and three-depth calculations.
+The paper uses η for the interpolation parameter called alpha in these files.
+Worker paths are relative to the example directories. The analysis scripts read
+the archived observables directly and do not run the simulations.
 
 ## potentials/
 
@@ -10,52 +12,36 @@ production, unmodified apart from renaming.
 | `config-ini.yaml` | MACE training configuration, reactant-state potential |
 | `config-fin.yaml` | MACE training configuration, product-state potential |
 
-The two potentials describe the closed-shell OH`^{-}`(aq) state (charge −1,
-spin 0) and the product state, triplet OH`^{•}` + e`^{-}` (charge −1, spin 2)
-plus the doublet (spin 1). Both use the `MACELES` architecture
-(`hidden_irreps: 128x0e + 128x1o`, `r_max: 5.0`), energy and force weights 40
-and 1000 rising to 500 and 500 in stage two, and the same reference energies.
-
-The trained checkpoints (`.model` files, plain e3nn checkpoints readable by
-`mace.calculators.MACECalculator`, MACE 0.3.16) are not distributed here; they
-are available from the corresponding author on request.
+The two configurations describe the reactant and product potentials.
+Both use MACELES with `hidden_irreps: 128x0e + 128x1o` and `r_max: 5.0`.
+The initial energy and force weights are 40 and 1000. Stage two uses 500
+for both. Trained checkpoints are available from the corresponding author
+on request.
 
 ## hrex/
 
-The Hamiltonian replica-exchange group for ancestor-000 at the bulk-like depth
-`B`; the other five groups (ancestor-001/002 × B/I) use the same template with
-their own seeds.
+This example covers a continuation of reference group 000 at B.
+The other groups use their own starting configurations and restraint depths.
 
-- `input.xml` — seven replicas at `alpha` = 0.75, 0.8125, 0.875, 0.9375,
-  0.96875, 0.984375, 1.0, with `repindex = [1,0,2,3,4,5,6]`; 230,000 steps of
-  0.5 fs, NVT with the BAOAB splitting and an SVR thermostat at 330 K, exchange
-  attempted every 100 steps.
-- `plumed/r00.dat … r06.dat` — one PLUMED input per replica. The depth
-  coordinate `d_def` and the selector `cn_sel` are built from 128 soft oxygen
-  weights (`ww000`–`ww127`, `exp[-16(cn_i - min_j cn_j)]`); the only restraint is
-  `RESTRAINT ARG=d_def AT=7.788850 KAPPA=10.9747`, with PLUMED in
-  `ENERGY=kj/mol`.
-- `init_r00.xyz … init_r06.xyz` — 383-atom slab (127 H`_2`O + OH`^{-}`) in a
-  15.578 × 15.578 × 45.000 Å cell; the file each replica hands to PLUMED.
-- `manifest.json` — the campaign record: 330 K, one bead, 0.5 fs, three
-  ancestors, two depths, and the SHA-256 of both potentials.
-
-Two notes on running these:
-
-- `input.xml` initializes from `reseed_frame_rXX.xyz`, the end frames of the
-  seed-transport stage. Those frames are not part of this archive;
-  `init_rXX.xyz` holds the same composition and cell and is the file the PLUMED
-  force field reads.
-- The seven replicas together with the three fixed-`alpha` runs at `alpha` = 0,
-  0.25 and 0.5 make the ten Hamiltonians referred to in the manuscript.
+- `input.xml` specifies seven replicas at η = 0.75, 0.8125, 0.875, 0.9375,
+  0.96875, 0.984375 and 1. The input covers steps 180,000 to 230,000 with
+  a 0.5 fs step. Exchange attempts occur every 100 steps. The NVT dynamics
+  use BAOAB splitting and an SVR thermostat at 330 K.
+- `plumed/r00.dat` through `plumed/r06.dat` define the defect depth from
+  soft oxygen weights and apply the depth restraint at 7.788850 Å.
+- `init_r00.xyz` through `init_r06.xyz` provide the PLUMED structures.
+  Each slab contains 127 water molecules and one hydroxide ion in a
+  15.578 × 15.578 × 45.000 Å cell.
+- The separate `reseed_frame_rXX.xyz` files used for i-PI initialization
+  are outside this release. The seven exchange states and three fixed
+  states at η = 0, 0.25 and 0.5 form the ten-state schedule.
 
 ## fixed-alpha/
 
-One example of the fixed-`alpha` endpoint runs (ancestor-000, depth `B`,
-`alpha` = 0): `input.xml`, `plumed/plumed.dat`, `init.xyz` and `workers.conf`.
-The force weights are 1.0 for `mace-ini` and 0.0 for `mace-fin`, and the run is
-230,000 steps (115 ps) at 0.5 fs. `workers.conf` is the full model-to-socket
-mapping for the two MACE workers.
+The example for reference group 000 at B and η = 0 contains `input.xml`,
+`plumed/plumed.dat`, `init.xyz` and `workers.conf`. The force weights are
+1.0 for `mace-ini` and 0.0 for `mace-fin`. The run spans 230,000 steps
+(115 ps). The worker configuration maps each potential to its socket.
 
 ## structures/
 
@@ -63,7 +49,20 @@ The six equilibrated starting configurations of the campaign,
 `ancestor-00{0,1,2}_{B,I}.xyz` — 383 atoms each, with the potential energy,
 per-atom forces and stress of the starting point in the comment line.
 
-## What is not here
+## three_depths/
 
-Training sets, the seed-transport frames, the production trajectories, the CP2K
-reference calculations and any checkpoint other than the two potentials above.
+These examples use the updated product potential. Each directory contains an
+i-PI XML input, the corresponding PLUMED restraints and starting coordinates.
+The M simulations at 4 Å have the same ten-state schedule as the reference
+simulations. `M_fixed/` shows the η = 0 state and `M_hrex/` the seven exchange
+states. Both run for 230,000 steps (115 ps). The independent `B_control/` and
+`I_control/` groups sample η = 0.9375, 0.96875, 0.984375 and 1 for 160,000 steps
+(80 ps). See [the analysis notes](../data/three_depths/README.md) for the
+model-specific gap correction and production windows.
+
+## Scope
+
+The training data, complete MD trajectories, electronic-structure working
+directories and trained model weights are outside this release. Running a new
+simulation also requires compatible i-PI, PLUMED and potential workers, the
+corresponding weights, and any missing seed frames.

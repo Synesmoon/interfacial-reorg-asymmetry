@@ -1,0 +1,15 @@
+{
+  "schema": "current_model_pair_gap_offset_v1",
+  "n_pairs": 66,
+  "declared_subset": "stage3b_calibration, alpha > 0",
+  "n_declared": 36,
+  "signed_offset_definition": "DFT gap - (MACE FIN - MACE INI)",
+  "offset_eV": -1.5959851657044055,
+  "residual_sd_eV": 0.12170438559040862,
+  "residual_rmse_eV": 1.6004902884295635,
+  "range_eV": [
+    -1.8603829388594022,
+    -1.3531541414922685
+  ],
+  "warning": "This is a model-pair-specific scalar calibration. Do not mix with old-model trajectories."
+}

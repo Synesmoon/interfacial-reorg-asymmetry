@@ -1,0 +1,309 @@
+<simulation verbosity="high" threading="True">
+  <total_steps>230000</total_steps>
+  <step>0</step>
+  <prng>
+    <seed>2026122500</seed>
+  </prng>
+  <output prefix="simulation">
+    <properties filename="out" stride="100"> [ step, time{picosecond}, conserved{electronvolt}, temperature{kelvin}, kinetic_md{electronvolt}, potential{electronvolt}, pressure_md{megapascal}, ensemble_bias{electronvolt}, pot_component_raw(0){electronvolt}, pot_component_raw(1){electronvolt}, hweights_component(0), hweights_component(1) ] </properties>
+    <trajectory filename="pos" stride="500" format="ase"> positions </trajectory>
+    <trajectory filename="xc" stride="500" format="ase"> x_centroid </trajectory>
+    <trajectory filename="colvar" stride="100" bead="0" extra_type="d_def,cn_sel,DEN,drest.bias"> extras_bias </trajectory>
+    <checkpoint stride="100" />
+  </output>
+  <smotion mode="remd">
+    <remd>
+      <stride>100</stride>
+      <krescale>True</krescale>
+      <swapfile>remd_idx</swapfile>
+      <repindex shape="(7)"> [ 1, 0, 2, 3, 4, 5, 6 ] </repindex>
+    </remd>
+  </smotion>
+  <ffsocket name="mace-ini-r00" mode="unix" pbc="True">
+    <address>fr3-hrex-000-M-r00-ini</address>
+    <latency>1e-3</latency>
+  </ffsocket>
+  <ffsocket name="mace-fin-r00" mode="unix" pbc="True">
+    <address>fr3-hrex-000-M-r00-fin</address>
+    <latency>1e-3</latency>
+  </ffsocket>
+  <ffplumed name="plumed-r00">
+    <file mode="xyz" units="angstrom" cell_units="angstrom"> init_r00.xyz </file>
+    <plumed_dat> plumed/r00.dat </plumed_dat>
+    <plumed_extras> [ d_def, cn_sel, DEN, drest.bias ] </plumed_extras>
+  </ffplumed>
+  <system prefix="r00">
+    <initialize nbeads="1">
+      <file mode="ase"> init_r00.xyz </file>
+      <velocities mode="thermal" units="kelvin"> 330.0 </velocities>
+      <cell units="angstrom"> [15.5776997870,0.0000000000,0.0000000000,0.0000000000,15.5776997870,0.0000000000,0.0000000000,0.0000000000,44.9999993847] </cell>
+    </initialize>
+    <forces>
+      <force forcefield="mace-ini-r00" weight="1.0" />
+      <force forcefield="mace-fin-r00" weight="1.0" />
+    </forces>
+    <ensemble>
+      <temperature units="kelvin">330.0</temperature>
+      <hamiltonian_weights shape="(2)"> [ 0.25000000, 0.75000000 ] </hamiltonian_weights>
+      <bias>
+        <force forcefield="plumed-r00" nbeads="1">
+          <interpolate_extras> [ d_def, cn_sel, DEN, drest.bias ] </interpolate_extras>
+        </force>
+      </bias>
+    </ensemble>
+    <motion mode="dynamics">
+      <dynamics mode="nvt" splitting="baoab">
+        <timestep units="femtosecond">0.5</timestep>
+        <thermostat mode="svr">
+          <tau units="femtosecond">100</tau>
+        </thermostat>
+      </dynamics>
+    </motion>
+  </system>
+  <ffsocket name="mace-ini-r01" mode="unix" pbc="True">
+    <address>fr3-hrex-000-M-r01-ini</address>
+    <latency>1e-3</latency>
+  </ffsocket>
+  <ffsocket name="mace-fin-r01" mode="unix" pbc="True">
+    <address>fr3-hrex-000-M-r01-fin</address>
+    <latency>1e-3</latency>
+  </ffsocket>
+  <ffplumed name="plumed-r01">
+    <file mode="xyz" units="angstrom" cell_units="angstrom"> init_r01.xyz </file>
+    <plumed_dat> plumed/r01.dat </plumed_dat>
+    <plumed_extras> [ d_def, cn_sel, DEN, drest.bias ] </plumed_extras>
+  </ffplumed>
+  <system prefix="r01">
+    <initialize nbeads="1">
+      <file mode="ase"> init_r01.xyz </file>
+      <velocities mode="thermal" units="kelvin"> 330.0 </velocities>
+      <cell units="angstrom"> [15.5776997870,0.0000000000,0.0000000000,0.0000000000,15.5776997870,0.0000000000,0.0000000000,0.0000000000,44.9999993847] </cell>
+    </initialize>
+    <forces>
+      <force forcefield="mace-ini-r01" weight="1.0" />
+      <force forcefield="mace-fin-r01" weight="1.0" />
+    </forces>
+    <ensemble>
+      <temperature units="kelvin">330.0</temperature>
+      <hamiltonian_weights shape="(2)"> [ 0.18750000, 0.81250000 ] </hamiltonian_weights>
+      <bias>
+        <force forcefield="plumed-r01" nbeads="1">
+          <interpolate_extras> [ d_def, cn_sel, DEN, drest.bias ] </interpolate_extras>
+        </force>
+      </bias>
+    </ensemble>
+    <motion mode="dynamics">
+      <dynamics mode="nvt" splitting="baoab">
+        <timestep units="femtosecond">0.5</timestep>
+        <thermostat mode="svr">
+          <tau units="femtosecond">100</tau>
+        </thermostat>
+      </dynamics>
+    </motion>
+  </system>
+  <ffsocket name="mace-ini-r02" mode="unix" pbc="True">
+    <address>fr3-hrex-000-M-r02-ini</address>
+    <latency>1e-3</latency>
+  </ffsocket>
+  <ffsocket name="mace-fin-r02" mode="unix" pbc="True">
+    <address>fr3-hrex-000-M-r02-fin</address>
+    <latency>1e-3</latency>
+  </ffsocket>
+  <ffplumed name="plumed-r02">
+    <file mode="xyz" units="angstrom" cell_units="angstrom"> init_r02.xyz </file>
+    <plumed_dat> plumed/r02.dat </plumed_dat>
+    <plumed_extras> [ d_def, cn_sel, DEN, drest.bias ] </plumed_extras>
+  </ffplumed>
+  <system prefix="r02">
+    <initialize nbeads="1">
+      <file mode="ase"> init_r02.xyz </file>
+      <velocities mode="thermal" units="kelvin"> 330.0 </velocities>
+      <cell units="angstrom"> [15.5776997870,0.0000000000,0.0000000000,0.0000000000,15.5776997870,0.0000000000,0.0000000000,0.0000000000,44.9999993847] </cell>
+    </initialize>
+    <forces>
+      <force forcefield="mace-ini-r02" weight="1.0" />
+      <force forcefield="mace-fin-r02" weight="1.0" />
+    </forces>
+    <ensemble>
+      <temperature units="kelvin">330.0</temperature>
+      <hamiltonian_weights shape="(2)"> [ 0.12500000, 0.87500000 ] </hamiltonian_weights>
+      <bias>
+        <force forcefield="plumed-r02" nbeads="1">
+          <interpolate_extras> [ d_def, cn_sel, DEN, drest.bias ] </interpolate_extras>
+        </force>
+      </bias>
+    </ensemble>
+    <motion mode="dynamics">
+      <dynamics mode="nvt" splitting="baoab">
+        <timestep units="femtosecond">0.5</timestep>
+        <thermostat mode="svr">
+          <tau units="femtosecond">100</tau>
+        </thermostat>
+      </dynamics>
+    </motion>
+  </system>
+  <ffsocket name="mace-ini-r03" mode="unix" pbc="True">
+    <address>fr3-hrex-000-M-r03-ini</address>
+    <latency>1e-3</latency>
+  </ffsocket>
+  <ffsocket name="mace-fin-r03" mode="unix" pbc="True">
+    <address>fr3-hrex-000-M-r03-fin</address>
+    <latency>1e-3</latency>
+  </ffsocket>
+  <ffplumed name="plumed-r03">
+    <file mode="xyz" units="angstrom" cell_units="angstrom"> init_r03.xyz </file>
+    <plumed_dat> plumed/r03.dat </plumed_dat>
+    <plumed_extras> [ d_def, cn_sel, DEN, drest.bias ] </plumed_extras>
+  </ffplumed>
+  <system prefix="r03">
+    <initialize nbeads="1">
+      <file mode="ase"> init_r03.xyz </file>
+      <velocities mode="thermal" units="kelvin"> 330.0 </velocities>
+      <cell units="angstrom"> [15.5776997870,0.0000000000,0.0000000000,0.0000000000,15.5776997870,0.0000000000,0.0000000000,0.0000000000,44.9999993847] </cell>
+    </initialize>
+    <forces>
+      <force forcefield="mace-ini-r03" weight="1.0" />
+      <force forcefield="mace-fin-r03" weight="1.0" />
+    </forces>
+    <ensemble>
+      <temperature units="kelvin">330.0</temperature>
+      <hamiltonian_weights shape="(2)"> [ 0.06250000, 0.93750000 ] </hamiltonian_weights>
+      <bias>
+        <force forcefield="plumed-r03" nbeads="1">
+          <interpolate_extras> [ d_def, cn_sel, DEN, drest.bias ] </interpolate_extras>
+        </force>
+      </bias>
+    </ensemble>
+    <motion mode="dynamics">
+      <dynamics mode="nvt" splitting="baoab">
+        <timestep units="femtosecond">0.5</timestep>
+        <thermostat mode="svr">
+          <tau units="femtosecond">100</tau>
+        </thermostat>
+      </dynamics>
+    </motion>
+  </system>
+  <ffsocket name="mace-ini-r04" mode="unix" pbc="True">
+    <address>fr3-hrex-000-M-r04-ini</address>
+    <latency>1e-3</latency>
+  </ffsocket>
+  <ffsocket name="mace-fin-r04" mode="unix" pbc="True">
+    <address>fr3-hrex-000-M-r04-fin</address>
+    <latency>1e-3</latency>
+  </ffsocket>
+  <ffplumed name="plumed-r04">
+    <file mode="xyz" units="angstrom" cell_units="angstrom"> init_r04.xyz </file>
+    <plumed_dat> plumed/r04.dat </plumed_dat>
+    <plumed_extras> [ d_def, cn_sel, DEN, drest.bias ] </plumed_extras>
+  </ffplumed>
+  <system prefix="r04">
+    <initialize nbeads="1">
+      <file mode="ase"> init_r04.xyz </file>
+      <velocities mode="thermal" units="kelvin"> 330.0 </velocities>
+      <cell units="angstrom"> [15.5776997870,0.0000000000,0.0000000000,0.0000000000,15.5776997870,0.0000000000,0.0000000000,0.0000000000,44.9999993847] </cell>
+    </initialize>
+    <forces>
+      <force forcefield="mace-ini-r04" weight="1.0" />
+      <force forcefield="mace-fin-r04" weight="1.0" />
+    </forces>
+    <ensemble>
+      <temperature units="kelvin">330.0</temperature>
+      <hamiltonian_weights shape="(2)"> [ 0.03125000, 0.96875000 ] </hamiltonian_weights>
+      <bias>
+        <force forcefield="plumed-r04" nbeads="1">
+          <interpolate_extras> [ d_def, cn_sel, DEN, drest.bias ] </interpolate_extras>
+        </force>
+      </bias>
+    </ensemble>
+    <motion mode="dynamics">
+      <dynamics mode="nvt" splitting="baoab">
+        <timestep units="femtosecond">0.5</timestep>
+        <thermostat mode="svr">
+          <tau units="femtosecond">100</tau>
+        </thermostat>
+      </dynamics>
+    </motion>
+  </system>
+  <ffsocket name="mace-ini-r05" mode="unix" pbc="True">
+    <address>fr3-hrex-000-M-r05-ini</address>
+    <latency>1e-3</latency>
+  </ffsocket>
+  <ffsocket name="mace-fin-r05" mode="unix" pbc="True">
+    <address>fr3-hrex-000-M-r05-fin</address>
+    <latency>1e-3</latency>
+  </ffsocket>
+  <ffplumed name="plumed-r05">
+    <file mode="xyz" units="angstrom" cell_units="angstrom"> init_r05.xyz </file>
+    <plumed_dat> plumed/r05.dat </plumed_dat>
+    <plumed_extras> [ d_def, cn_sel, DEN, drest.bias ] </plumed_extras>
+  </ffplumed>
+  <system prefix="r05">
+    <initialize nbeads="1">
+      <file mode="ase"> init_r05.xyz </file>
+      <velocities mode="thermal" units="kelvin"> 330.0 </velocities>
+      <cell units="angstrom"> [15.5776997870,0.0000000000,0.0000000000,0.0000000000,15.5776997870,0.0000000000,0.0000000000,0.0000000000,44.9999993847] </cell>
+    </initialize>
+    <forces>
+      <force forcefield="mace-ini-r05" weight="1.0" />
+      <force forcefield="mace-fin-r05" weight="1.0" />
+    </forces>
+    <ensemble>
+      <temperature units="kelvin">330.0</temperature>
+      <hamiltonian_weights shape="(2)"> [ 0.01562500, 0.98437500 ] </hamiltonian_weights>
+      <bias>
+        <force forcefield="plumed-r05" nbeads="1">
+          <interpolate_extras> [ d_def, cn_sel, DEN, drest.bias ] </interpolate_extras>
+        </force>
+      </bias>
+    </ensemble>
+    <motion mode="dynamics">
+      <dynamics mode="nvt" splitting="baoab">
+        <timestep units="femtosecond">0.5</timestep>
+        <thermostat mode="svr">
+          <tau units="femtosecond">100</tau>
+        </thermostat>
+      </dynamics>
+    </motion>
+  </system>
+  <ffsocket name="mace-ini-r06" mode="unix" pbc="True">
+    <address>fr3-hrex-000-M-r06-ini</address>
+    <latency>1e-3</latency>
+  </ffsocket>
+  <ffsocket name="mace-fin-r06" mode="unix" pbc="True">
+    <address>fr3-hrex-000-M-r06-fin</address>
+    <latency>1e-3</latency>
+  </ffsocket>
+  <ffplumed name="plumed-r06">
+    <file mode="xyz" units="angstrom" cell_units="angstrom"> init_r06.xyz </file>
+    <plumed_dat> plumed/r06.dat </plumed_dat>
+    <plumed_extras> [ d_def, cn_sel, DEN, drest.bias ] </plumed_extras>
+  </ffplumed>
+  <system prefix="r06">
+    <initialize nbeads="1">
+      <file mode="ase"> init_r06.xyz </file>
+      <velocities mode="thermal" units="kelvin"> 330.0 </velocities>
+      <cell units="angstrom"> [15.5776997870,0.0000000000,0.0000000000,0.0000000000,15.5776997870,0.0000000000,0.0000000000,0.0000000000,44.9999993847] </cell>
+    </initialize>
+    <forces>
+      <force forcefield="mace-ini-r06" weight="1.0" />
+      <force forcefield="mace-fin-r06" weight="1.0" />
+    </forces>
+    <ensemble>
+      <temperature units="kelvin">330.0</temperature>
+      <hamiltonian_weights shape="(2)"> [ 0.00000000, 1.00000000 ] </hamiltonian_weights>
+      <bias>
+        <force forcefield="plumed-r06" nbeads="1">
+          <interpolate_extras> [ d_def, cn_sel, DEN, drest.bias ] </interpolate_extras>
+        </force>
+      </bias>
+    </ensemble>
+    <motion mode="dynamics">
+      <dynamics mode="nvt" splitting="baoab">
+        <timestep units="femtosecond">0.5</timestep>
+        <thermostat mode="svr">
+          <tau units="femtosecond">100</tau>
+        </thermostat>
+      </dynamics>
+    </motion>
+  </system>
+</simulation>
