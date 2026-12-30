@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce Figures 1–6 and S1–S17 from the public data repository.
+"""Reproduce Figures 1–5 and S1–S18 from the public data repository.
 
 Run from the repository or from the adjacent manuscript folder.
 Select panels with --figures Figure_3 Figure_S9, or all SI figures with --only si.
@@ -567,7 +567,7 @@ def panel_pfar(ax):
     env_legend(ax, loc="upper left")
 
 
-# Fig. 5. Constant-contrast limit of the population-transfer sum rule.
+# Fig. S18. Constant-contrast limit of the population-transfer sum rule.
 # (Delta in eV, G1/kBT) as quoted in the manuscript, beta in inverse eV.
 TWO_STATE = {"B": (1.0895, 0.70), "I": (1.3011, -2.65)}
 BETA_5 = 35.17
@@ -617,7 +617,7 @@ def panel_two_state_works(ax):
            xlabel=r"$G_1/(k_BT)$", ylabel="Exchange work (eV)")
 
 
-# Figure 6 tests the transferable contrast. Panel a uses the archived forecast
+# Figure 5 tests the transferable contrast. Panel a uses the archived forecast
 # and the endpoint-only alternative. Panel b pairs blind and observed work in
 # each held-out group on the shared four-state window (SI, Section X).
 # Same Okabe-Ito family as B (#0072B2) and I (#D55E00).
@@ -1381,8 +1381,8 @@ COMPOSITES = (
     ("pair", "Figure_4", [panel_eps_given_d, lambda ax: panel_chi(ax, inset=True)],
      "main", "main"),
     ("pair", "Figure_3", [panel_pd, panel_pfar], "main", "main"),
-    ("pair", "Figure_5", [panel_two_state_population, panel_two_state_works], "main", "main"),
-    ("pair", "Figure_6", [panel_mid_population, panel_mid_work], "main", "main"),
+    ("pair", "Figure_S18", [panel_two_state_population, panel_two_state_works], "main", "main"),
+    ("pair", "Figure_5", [panel_mid_population, panel_mid_work], "main", "main"),
     ("pair", "Figure_S16", [panel_pmf_bulk, panel_pmf_iface], "main", "si"),
     ("pair", "Figure_S8", [panel_density_d, panel_rg_mean], "main", "si"),
     ("density_model", "Figure_S9", [], "main", "si"),
@@ -1406,10 +1406,10 @@ PANELS = {
     "Figure_3b_separated_population": panel_pfar,
     "Figure_4a_gap_vs_separation": panel_eps_given_d,
     "Figure_4b_field_response": panel_chi,
-    "Figure_5a_two_state_population": panel_two_state_population,
-    "Figure_5b_exchange_works": panel_two_state_works,
-    "Figure_6a_population_test": panel_mid_population,
-    "Figure_6b_exchange_test": panel_mid_work,
+    "Figure_S18a_two_state_population": panel_two_state_population,
+    "Figure_S18b_exchange_works": panel_two_state_works,
+    "Figure_5a_population_test": panel_mid_population,
+    "Figure_5b_exchange_test": panel_mid_work,
 }
 
 
@@ -1423,7 +1423,7 @@ def main():
     ap.add_argument("--png", action="store_true")
     args = ap.parse_args()
     PNG = args.png
-    names = [f"Figure_{i}" for i in range(1, 7)] + [f"Figure_S{i}" for i in range(1, 18)]
+    names = [f"Figure_{i}" for i in range(1, 6)] + [f"Figure_S{i}" for i in range(1, 19)]
     layouts = {name:(layout, draws) for layout,name,draws,_,_ in COMPOSITES}
     if args.list:
         print(*names, *PANELS, sep="\n")

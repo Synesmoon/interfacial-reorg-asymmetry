@@ -3,8 +3,8 @@
 Yun Yang and Gang Fu, Xiamen University
 
 This repository contains the trajectory observables, figure data, numerical
-analyses and representative simulation inputs for Figures 1–6, Figures
-S1–S17 and Tables S1–S23. The [reference checks](data/reference_checks/README.md)
+analyses and representative simulation inputs for Figures 1–5, Figures
+S1–S18 and Tables S1–S23. The [reference checks](data/reference_checks/README.md)
 document differences between the manuscript tables and the underlying records.
 The [three-depth analysis](data/three_depths/README.md) distinguishes the
 original depth forecast, conditional predictions and work bounds.
@@ -21,7 +21,7 @@ python code/three_depths/verify.py
 python code/make_figure.py
 ```
 
-The 23 figure PDFs appear in `figures/`. The script accepts `--only main`,
+The 23 figure PDFs (Figures 1–5 and S1–S18) appear in `figures/`. The script accepts `--only main`,
 `--only si`, `--figures Figure_3 Figure_S9`, `--output PATH`, `--png` and
 `--list`. Figure 1a and the Figure 4 inset use archived artwork. Figure S9
 uses the supplied isosurface renders. The corresponding scalar fields and
@@ -39,8 +39,8 @@ unless a file specifies other units.
 | Figures 1–2, S3–S7 and Tables S2–S4, S6–S7 | `thermodynamics/` contains gap moments, free energies, directed works, dense paths and interval estimates. See also `trajectory/`, `sumrule/si_numbers.json` and `figure_assets/`. |
 | Table S5 and reference sampling checks | [reference_checks/](data/reference_checks/README.md) separates the transcribed Tables S5–S7 from independent calculations of cumulants, counts and sampling sensitivity. |
 | Figures 3–4, S10–S11, S15–S17 and Table S8 | `trajectory/`, `geometry/`, `population/` and `figure_assets/` cover gap distributions, separation, direct endpoint averages, two-basin populations and Jacobian-corrected profiles. |
-| Figure 5 and Tables S13–S15 | `sumrule/` contains population transfer, the third-moment decomposition, partition sensitivity and 200 bootstrap draws per depth. The two-state functions and parameters are in `code/make_figure.py`. |
-| Figure 6 and Tables S16–S21, S23 | [three_depths/](data/three_depths/README.md) contains the 4 Å data, reference predictions, independent controls, model calibration, resampling and tests of interpolation and bounds. |
+| Figure S18 and Tables S13–S15 | `sumrule/` contains population transfer, the third-moment decomposition, partition sensitivity and 200 bootstrap draws per depth. The two-state functions and parameters are in `code/make_figure.py`. |
+| Figure 5 and Tables S16–S21, S23 | [three_depths/](data/three_depths/README.md) contains the 4 Å data, reference predictions, independent controls, model calibration, resampling and tests of interpolation and bounds. |
 | Figures S1–S2 | `potential_parity/` contains energy pairs for every frame and sampled force components. `parity_stats.csv` uses all frames and all force components. Errors are model minus reference. |
 | Figures S8–S9 | `density_validation/` contains matched DFT and model descriptors, the three compressed cube files and the rendered panels for S9. |
 | Figures 4, S12–S14 and Tables S1, S9–S12 | `electronic_structure/` contains vacuum tests, model and reference gaps, matched-core comparisons, state energies, singlet excitations and field responses. `three_depths/singlet_pairs.csv` records the S12 selection. |

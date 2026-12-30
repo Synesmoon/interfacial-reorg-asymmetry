@@ -1,6 +1,6 @@
 # Population exchange at three depths
 
-Figure 6 and Tables S16–S21 use the intermediate depth M (4 Å) and two
+Figure 5 and Tables S16–S21 use the intermediate depth M (4 Å) and two
 references, B (7.788850 Å) and I (0.840970 Å). Table S23 uses independent
 B and I controls. The references used product potential v4. M and the
 controls used v5 with the same reactant potential. Each multistate fit uses
